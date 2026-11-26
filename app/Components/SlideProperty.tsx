@@ -3,25 +3,27 @@
 import { useEffect, useState } from "react";
 import HoverText from "@/app/Components/HoverText";
 import { ArrowUpRightIcon } from "lucide-react";
+import type { C } from "@/lib/data";
 
-const images = ["/image-22.jpg", "/image-1.jpg", "/image-11.jpg", "/image-4.jpg"];
+// c = the "Featured property" section (Admin -> Site content -> Featured property)
+export default function SlideProperty({ c }: { c: C }) {
+    const images = [c.image1, c.image2, c.image3, c.image4].filter(Boolean);
+    const features = [
+        { icon: "/Fe.jpg", title: c.f1_title, text: c.f1_text },
+        { icon: "/SmartHomr.jpg", title: c.f2_title, text: c.f2_text },
+        { icon: "/Energy.jpg", title: c.f3_title, text: c.f3_text },
+    ];
 
-const features = [
-    { icon: "/Fe.jpg", title: "Poolside bliss", text: "One of the few homes in the area with a private pool." },
-    { icon: "/SmartHomr.jpg", title: "Smart home access", text: "Easily check yourself in with a modern keypad system." },
-    { icon: "/Energy.jpg", title: "Energy efficient", text: "Built in 2025 with sustainable and smart-home features." },
-];
-
-export default function SlideProperty() {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     // Auto-advance (timer resets whenever the user changes slide manually)
     useEffect(() => {
+        if (images.length < 2) return;
         const timer = setInterval(() => {
             setCurrentIndex((prev) => (prev + 1) % images.length);
         }, 3000);
         return () => clearInterval(timer);
-    }, [currentIndex]);
+    }, [currentIndex, images.length]);
 
     const previousImage = () =>
         setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
@@ -37,14 +39,14 @@ export default function SlideProperty() {
                 <div className="relative w-full">
                     <img
                         src={images[currentIndex]}
-                        alt="Modern Luxe Villa"
+                        alt={c.title}
                         className="aspect-[4/3] w-full rounded-2xl object-cover"
                     />
 
                     <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/40 px-3 py-2 md:bottom-5">
                         {images.map((image, index) => (
                             <button
-                                key={image}
+                                key={index}
                                 type="button"
                                 onClick={() => setCurrentIndex(index)}
                                 aria-label={`Show image ${index + 1}`}
@@ -83,24 +85,18 @@ export default function SlideProperty() {
                     </p>
 
                     <div>
-                        <h2 className="type-h2">Modern Luxe Villa</h2>
+                        <h2 className="type-h2">{c.title}</h2>
                         <p className="type-body mt-2 flex items-center gap-2 text-gray-500">
                             <img src="/Map.jpg" className="h-5 w-5" alt="" />
-                            20 S Aurora Ave, Miami
+                            {c.address}
                         </p>
                     </div>
 
-                    <p className="type-body max-w-prose text-gray-500">
-                        Experience luxury living at Modern Luxe Villa, located at 20 S Aurora Ave,
-                        Miami. Priced at $1,650,500, this 560 ft² smart home offers 4 bedrooms,
-                        3 bathrooms, and spacious living areas. Enjoy energy efficiency, natural
-                        light, security systems, outdoor spaces, and 2 bar areas—perfect for 8+
-                        guests. Built in 2025.
-                    </p>
+                    <p className="type-body max-w-prose text-gray-500">{c.description}</p>
 
                     <ul className="mt-2 flex flex-col gap-5 md:gap-6">
                         {features.map((f) => (
-                            <li key={f.title} className="flex items-start gap-4 md:gap-5">
+                            <li key={f.icon} className="flex items-start gap-4 md:gap-5">
                                 <img src={f.icon} className="h-9 w-9 shrink-0 md:h-10 md:w-10" alt="" />
                                 <div>
                                     <h3 className="type-body font-bold">{f.title}</h3>
@@ -112,12 +108,12 @@ export default function SlideProperty() {
 
                     <div className="mt-2 flex flex-wrap items-center gap-x-8 gap-y-4">
                         <button className="cursor-pointer rounded-full bg-[#07BE8A] px-5 py-2.5 text-base text-white md:px-6 md:py-3 md:text-lg">
-                            <HoverText text="Get in touch" icon={<ArrowUpRightIcon size={18} />} />
+                            <HoverText text={c.button} icon={<ArrowUpRightIcon size={18} />} />
                         </button>
 
                         <div>
-                            <p className="text-xl font-bold md:text-2xl">$1,650,500</p>
-                            <p className="type-small text-gray-500">Discounted price</p>
+                            <p className="text-xl font-bold md:text-2xl">{c.price}</p>
+                            <p className="type-small text-gray-500">{c.price_note}</p>
                         </div>
                     </div>
                 </div>

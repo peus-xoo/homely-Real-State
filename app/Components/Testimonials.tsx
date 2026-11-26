@@ -2,35 +2,17 @@
 
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, House } from "lucide-react";
+import type { C } from "@/lib/data";
 
-const testimonials = [
-    {
-        text: "We found my ideal home in no time! The listings were detailed, the photos were accurate, and the whole process felt seamless. Customer service was top-notch, answering all my questions. I will definitely use this platform again in the future!",
-        name: "Emily & John Smith",
-        status: "Buyer",
-        image: "/Cuple1.jpg",
-    },
-    {
-        text: "The entire experience was wonderful. We found our dream home, and the process was simple, smooth, and completely stress-free. I would absolutely recommend this platform!",
-        name: "Michael Anderson",
-        status: "Homeowner",
-        image: "/couple2.jpg",
-    },
-    {
-        text: "Finding the perfect property has never been easier. The team was helpful, professional, and made every step of the journey feel effortless.",
-        name: "Sarah Williams",
-        status: "Buyer",
-        image: "/cuple3.jpg",
-    },
-];
-
-export default function Testimonials() {
+// c = heading texts, items = rows of the "testimonials" table (Admin -> Testimonials)
+export default function Testimonials({ c, items }: { c: C; items: any[] }) {
     const [current, setCurrent] = useState(0);
-    const testimonial = testimonials[current];
+    if (items.length === 0) return null;
+    const testimonial = items[current] ?? items[0];
 
     const previous = () =>
-        setCurrent((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
-    const next = () => setCurrent((prev) => (prev + 1) % testimonials.length);
+        setCurrent((prev) => (prev === 0 ? items.length - 1 : prev - 1));
+    const next = () => setCurrent((prev) => (prev + 1) % items.length);
 
     const navBtn =
         "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#293235] transition-colors duration-300 hover:bg-[#00B88A] sm:h-12 sm:w-12 lg:h-14 lg:w-14";
@@ -46,9 +28,9 @@ export default function Testimonials() {
                     <div className="flex flex-col gap-4">
                         <p className="type-eyebrow">
                             <House size={17} fill="#00B88A" stroke="#00B88A" />
-                            Testimonials
+                            {c.eyebrow}
                         </p>
-                        <h2 className="type-h2">What our clients say</h2>
+                        <h2 className="type-h2">{c.heading}</h2>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2 sm:gap-3">
@@ -86,7 +68,7 @@ export default function Testimonials() {
                     <div className="order-1 aspect-[4/3] w-full overflow-hidden rounded-2xl md:order-2 md:aspect-auto md:h-[26rem] lg:h-[30rem]">
                         <img
                             src={testimonial.image}
-                            alt={`${testimonial.name}, ${testimonial.status.toLowerCase()}`}
+                            alt={`${testimonial.name}, ${String(testimonial.status).toLowerCase()}`}
                             className="h-full w-full object-cover"
                         />
                     </div>
