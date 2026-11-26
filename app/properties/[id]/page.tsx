@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import Shell from "@/app/Components/Shell";
 import { getOne } from "@/lib/data";
 import { money } from "@/lib/format";
+import { Suspense } from "react";
 
 
-
-export default async function PropertyPage({ params }: { params: Promise<{ id: string }> }) {
+ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
     const p = await getOne("listings", id);
     if (!p) notFound();
@@ -28,5 +28,13 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
             </ul>
             <p className="type-body mt-6 max-w-3xl whitespace-pre-line text-gray-600">{p.description}</p>
         </Shell>
+    );
+}
+
+export default function PropertyPage({ params }: { params: Promise<{ id: string }> }) {
+    return (
+        <Suspense fallback={<div className="p-10">Loading...</div>}>
+            <PropertyContent params={params} />
+        </Suspense>
     );
 }
