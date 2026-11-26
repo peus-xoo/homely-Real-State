@@ -3,8 +3,20 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
+<<<<<<< HEAD
 import type { C } from "@/lib/data";
 import { money } from "@/lib/format";
+=======
+
+const properties = [
+    { name: "Serenity Height Villas", address: "15 S Aurora Ave, Miami", price: "$570,000", img: "/Serenity.jpg", beds: 4, baths: 3, area: 120 },
+    { name: "Mountain Retreat Villa", address: "Mysculin, Faroe, IS", price: "$630,000", img: "/Mountain1.jpg", beds: 2, baths: 2, area: 150 },
+    { name: "Modern Luxe Villa", address: "20 S Aurora Ave, Miami", price: "$1,200,000", img: "/ModernLuxury.jpg", beds: 1, baths: 2, area: 240 },
+    { name: "Royal Orchid Villas", address: "12 Emerald Heights, LA", price: "$780,000", img: "/RoyalOrchid.jpg", beds: 3, baths: 4, area: 180 },
+    { name: "Grand Vista Villas", address: "25 Skyline Boulevard, SD", price: "$710,000", img: "/GrandVista.jpg", beds: 3, baths: 3, area: 170 },
+    { name: "Imperial Pearl Villas", address: "18 Sapphire Bay Road, NS", price: "$630,000", img: "/imperial pear.jpg", beds: 4, baths: 2, area: 134 },
+];
+>>>>>>> 43d5d50989260d30136f81d4f035fd77507bbd76
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
