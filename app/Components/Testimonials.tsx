@@ -4,33 +4,8 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, House } from "lucide-react";
 import type { C } from "@/lib/data";
 
-<<<<<<< HEAD
 // c = heading texts, items = rows of the "testimonials" table (Admin -> Testimonials)
 export default function Testimonials({ c, items }: { c: C; items: any[] }) {
-=======
-const testimonials = [
-    {
-        text: "We found my ideal home in no time! The listings were detailed, the photos were accurate, and the whole process felt seamless. Customer service was top-notch, answering all my questions. I will definitely use this platform again in the future!",
-        name: "Emily & John Smith",
-        status: "Buyer",
-        image: "/Cuple1.jpg",
-    },
-    {
-        text: "The entire experience was wonderful. We found our dream home, and the process was simple, smooth, and completely stress-free. I would absolutely recommend this platform!",
-        name: "Michael Anderson",
-        status: "Homeowner",
-        image: "/couple2.jpg",
-    },
-    {
-        text: "Finding the perfect property has never been easier. The team was helpful, professional, and made every step of the journey feel effortless.",
-        name: "Sarah Williams",
-        status: "Buyer",
-        image: "/Cuple3.jpg",
-    },
-];
-
-export default function Testimonials() {
->>>>>>> 43d5d50989260d30136f81d4f035fd77507bbd76
     const [current, setCurrent] = useState(0);
     if (items.length === 0) return null;
     const testimonial = items[current] ?? items[0];

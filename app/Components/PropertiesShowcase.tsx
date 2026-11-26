@@ -50,13 +50,8 @@ export default function PropertyShowcase({ c }: { c: C }) {
                 {/* Large featured */}
                 <div className="group relative col-span-12 h-72 overflow-hidden rounded-xl sm:h-80 md:col-span-6 md:h-[26rem] lg:h-[30rem] xl:h-[34rem]">
                     <img
-<<<<<<< HEAD
                         src={c.img_big}
                         alt={c.big_title}
-=======
-                        src="/second.jpg"
-                        alt="Luxury villa"
->>>>>>> 43d5d50989260d30136f81d4f035fd77507bbd76
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
 
@@ -81,11 +76,7 @@ export default function PropertyShowcase({ c }: { c: C }) {
 
                 {/* Two tall images */}
                 <div className="col-span-6 h-52 overflow-hidden rounded-xl sm:h-72 md:col-span-3 md:h-[26rem] lg:h-[30rem] xl:h-[34rem]">
-<<<<<<< HEAD
                     <img src={c.img_3} alt="" className="h-full w-full object-cover" />
-=======
-                    <img src="/Third (2).jpg" alt="Third property" className="h-full w-full object-cover" />
->>>>>>> 43d5d50989260d30136f81d4f035fd77507bbd76
                 </div>
 
                 <div className="col-span-6 h-52 overflow-hidden rounded-xl sm:h-72 md:col-span-3 md:h-[26rem] lg:h-[30rem] xl:h-[34rem]">
